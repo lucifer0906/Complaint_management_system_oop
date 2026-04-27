@@ -38,13 +38,21 @@ int main() {
         std::cout << "  Database ready. (" << db.getComplaintCount() << " complaints)" << std::endl;
 
         // Start web server (Composition: WebServer uses Database + AuthManager)
-        WebServer webServer(8080);
+        int port = 8081;
+        WebServer webServer(port);
         webServer.start();
+
+        // If start() returns, the server failed to bind
+        std::cerr << "\n  [ERROR] Server stopped unexpectedly." << std::endl;
+        std::cerr << "  Port " << port << " may be in use. Try closing other servers first." << std::endl;
+        std::cerr << "  Press Enter to exit..." << std::endl;
+        std::cin.get();
+        return 1;
 
     } catch (const std::exception& e) {
         std::cerr << "\n  [ERROR] " << e.what() << std::endl;
+        std::cerr << "  Press Enter to exit..." << std::endl;
+        std::cin.get();
         return 1;
     }
-
-    return 0;
 }

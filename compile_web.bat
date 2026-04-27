@@ -4,8 +4,8 @@ echo   SPCMS Web Server - Build Script
 echo ============================================
 echo.
 
-REM Use MinGW-w64 with POSIX threads (required for httplib)
-set "MINGW_BIN=C:\Users\shelk\AppData\Local\Microsoft\WinGet\Packages\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\mingw64\bin"
+REM Use MinGW with POSIX threads (required for httplib)
+set "MINGW_BIN=C:\mingw\bin"
 set "GCC=%MINGW_BIN%\gcc.exe"
 set "GPP=%MINGW_BIN%\g++.exe"
 
